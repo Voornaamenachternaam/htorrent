@@ -46,11 +46,10 @@ jobs:
           fi
 
       - name: Install / Run golangci-lint (official action) -- fix mode
-        uses: golangci/golangci-lint-action@v9.2.0
-        continue-on-error: true            # preserve previous behaviour (don't abort subsequent steps)
+        uses: golangci/golangci-lint-action@v9.3.0
+        continue-on-error: true             
         with:
           # install golangci-lint binary (default install-mode=binary)
-          version: v2.8.0
           # We deliberately set JSON output to avoid GitHub annotations.
           # We still run --fix so supported auto-fixes are applied.
           args: --output.json.path=stdout --fix ./...
